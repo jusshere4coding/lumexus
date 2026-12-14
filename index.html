@@ -1,153 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUMEXUS | Scientific Club</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
-
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Montserrat', sans-serif;
-            background: linear-gradient(135deg, #0a0a2a 0%, #1a0b2e 50%, #000000 100%);
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 600px;
-            padding: 40px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px 0 rgba(138, 43, 226, 0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            margin: 20px;
-        }
-
-        .logo {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #FFD700;
-            box-shadow: 0 0 20px #FFD700;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin: 10px 0;
-            letter-spacing: 2px;
-            color: #FFD700;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-        }
-
-        .tagline {
-            font-style: italic;
-            font-size: 1.1rem;
-            color: #a0a0c0;
-            margin-bottom: 30px;
-        }
-
-        .about {
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 30px;
-            color: #e0e0e0;
-        }
-
-        .social-links {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .btn {
-            text-decoration: none;
-            color: white;
-            padding: 15px;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .btn-insta {
-            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-        }
-
-        .btn-fb {
-            background: #1877F2;
-        }
-
-                .btn-signup {
-            background: linear-gradient(45deg, #FFD700 0%, #FFA500 100%);
-            color: #0a0a2a; /* Dark text so it's easy to read on yellow */
-        }
-        
-        .btn-signup:hover {
-            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4); /* Yellow glow */
-        }
-
-        .btn:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-        }
-
-        .footer {
-            margin-top: 40px;
-            font-size: 0.8rem;
-            color: #666;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEXUS | Scientific Club</title>
+<meta name="description" content="LUMEXUS, a student-led scientific club.">
+<meta property="og:title" content="LUMEXUS | Scientific Club">
+<meta property="og:description" content="Where minds connect and knowledge shines.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;800&display=swap">
+<script>
+  // Set the theme before the page draws, to avoid a flash
+  var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<style>
+:root { --bg:#FAFAD2; --text:#191970; --accent:#5b12a8; --line:rgba(25,25,112,.25); color-scheme:light; }
+:root[data-theme="dark"] { --bg:#1f0a38; --text:#FAFAD2; --accent:#d3a6ff; --line:rgba(250,250,210,.28); color-scheme:dark; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:400 1rem/1.7 Montserrat, sans-serif; }
+h1, h2 { font-family:Michroma, Montserrat, sans-serif; font-weight:400; line-height:1.4; }
+h2 { font-size:clamp(1.3rem,5vw,1.9rem); margin:0 0 2rem; color:var(--accent); }
+section { max-width:760px; margin:0 auto; padding:5rem 1.25rem; border-top:1px solid var(--line); }
+#theme { position:fixed; top:1rem; right:1rem; z-index:2; padding:.55rem 1rem; border:2px solid var(--text); border-radius:99px; background:var(--bg); color:var(--text); font:600 .9rem Montserrat,sans-serif; cursor:pointer; }
+.hero { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; padding:4.5rem 1.25rem 2rem; text-align:center; }
+.hero img { width:min(420px,85vw); height:auto; background:#fff; border-radius:32px; }
+.hero h1 { margin:0; font-size:1.1rem; }
+.down { color:var(--text); text-decoration:none; font-weight:600; }
+.down span { display:block; font-size:1.8rem; line-height:1; }
+.empty { min-height:6rem; }
+.member { margin-bottom:3.5rem; }
+.who { display:flex; align-items:center; gap:1.5rem; }
+.photo { flex:none; width:130px; height:130px; border-radius:50%; border:3px solid var(--accent); overflow:hidden; }
+.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.role { margin:0; font-size:clamp(1.4rem,5vw,2rem); font-weight:800; line-height:1.2; }
+.name { margin:.4rem 0 0; }
+.bio { min-height:3rem; margin:1rem 0 0; }
+details { border-bottom:1px solid var(--line); padding:1rem 0; }
+summary { font-weight:600; cursor:pointer; }
+.links { display:grid; gap:1rem; max-width:420px; margin:0 auto; }
+.links a { padding:1rem; border:2px solid var(--text); border-radius:12px; color:var(--text); text-align:center; text-decoration:none; font-weight:600; }
+.links a:hover { background:var(--text); color:var(--bg); }
+.links a.join { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--line); font-size:.85rem; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
 </head>
 <body>
+<button id="theme" type="button"></button>
 
-    <div class="container">
-        <!-- Make sure your image is named logo.jpg or logo.png -->
-        <img src="logo.jpg" alt="LUMEXUS Logo" class="logo">
-        
-        <h1>LUMEXUS</h1>
-        <p class="tagline">Where minds connect and knowledge shines 💠</p>
+<header class="hero">
+  <img src="logo.jpg" alt="LUMEXUS SC logo" width="1440" height="1440">
+  <h1>Where minds connect and knowledge shines</h1>
+  <a class="down" href="#about">Scroll down<span aria-hidden="true">↓</span></a>
+</header>
 
-        <p class="about">
-            A student-led scientific club bridging the gap between technology and knowledge. 
-            We build projects, play coding games, explore AI, and keep our books open. 📚💻
-        </p>
+<main>
+  <section id="about">
+    <h2>About us</h2>
+    <div class="empty"><!-- Write about the club here --></div>
+  </section>
 
-        <div class="social-links">
-                        <!-- Sign Up Form Link -->
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSf31A6IF6McMzx1hMq5G7f4wIFF718DRIvzp7GTdGc528AZXw/viewform?usp=header" target="_blank" class="btn btn-signup">
-                📝 Join LUMEXUS (Sign Up)
-            </a>
-            
-            <!-- Instagram Link -->
-            <a href="https://www.instagram.com/lumexus_sc/" target="_blank" class="btn btn-insta">
-                📸 Follow us on Instagram
-            </a>
-            
-            <!-- Facebook Link -->
-            <a href="https://www.facebook.com/profile.php?id=61595859516333" target="_blank" class="btn btn-fb">
-                📘 Join us on Facebook
-            </a>
-        </div>
+  <section id="members">
+    <h2>Our members</h2>
 
-        <div class="footer">
-            Open books. Open minds. Open source. © 2026 LUMEXUS
-        </div>
+    <!-- To add a member, copy one whole <article> block -->
+    <article class="member">
+      <div class="who">
+        <div class="photo"><img src="member1.jpg" alt="Member photo" onerror="this.hidden=true"></div>
+        <div><h3 class="role">Role</h3><p class="name">Name</p></div>
+      </div>
+      <p class="bio"><!-- A little about this person --></p>
+    </article>
+
+    <article class="member">
+      <div class="who">
+        <div class="photo"><img src="member2.jpg" alt="Member photo" onerror="this.hidden=true"></div>
+        <div><h3 class="role">Role</h3><p class="name">Name</p></div>
+      </div>
+      <p class="bio"></p>
+    </article>
+
+    <article class="member">
+      <div class="who">
+        <div class="photo"><img src="member3.jpg" alt="Member photo" onerror="this.hidden=true"></div>
+        <div><h3 class="role">Role</h3><p class="name">Name</p></div>
+      </div>
+      <p class="bio"></p>
+    </article>
+  </section>
+
+  <section id="workshops">
+    <h2>Our workshops</h2>
+    <div class="empty"><!-- Add workshops here --></div>
+  </section>
+
+  <section id="questions">
+    <h2>Common questions</h2>
+    <details>
+      <summary>Why is LUMEXUS named as such?</summary>
+      <p>The name joins “lume” (light) and “nexus” (a point of connection): a place where minds connect and knowledge shines.</p>
+    </details>
+    <details><summary>Are inscriptions still open?</summary><p></p></details>
+    <details><summary>Can I participate in workshops even if I’m not a member?</summary><p></p></details>
+    <details><summary>Must we master some skills before joining, or can we be total newbies?</summary><p></p></details>
+  </section>
+
+  <section id="contact">
+    <h2>Join and contact us</h2>
+    <div class="links">
+      <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSf31A6IF6McMzx1hMq5G7f4wIFF718DRIvzp7GTdGc528AZXw/viewform?usp=header" target="_blank" rel="noopener">Fill out the joining form</a>
+      <a href="https://www.instagram.com/lumexus_sc/" target="_blank" rel="noopener">Follow us on Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595859516333" target="_blank" rel="noopener">Join us on Facebook</a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lumexusscuc2@gmail.com" target="_blank" rel="noopener">Email us</a>
+      <p style="margin:0;text-align:center;user-select:all">lumexusscuc2@gmail.com</p>
     </div>
+  </section>
+</main>
 
+<footer>Open books. Open minds. Open source.<br>© 2026 LUMEXUS Scientific Club</footer>
+
+<script>
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function label() { btn.textContent = root.dataset.theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'; }
+  btn.onclick = function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    label();
+  };
+  label();
+</script>
 </body>
 </html>
