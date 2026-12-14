@@ -73,6 +73,34 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
   .links { grid-template-columns:1fr 1fr; max-width:640px; }
   .links p { grid-column:1 / -1; }
 }
+/* About section styles */
+#about p { margin:0 0 1.1rem; }
+.goals { counter-reset:goal; margin:1.6rem 0 0; padding:0; list-style:none; }
+.goals li { counter-increment:goal; margin:0 0 1.4rem; padding-left:3rem; position:relative; }
+html[dir="rtl"] .goals li { padding-left:0; padding-right:3rem; }
+.goals li::before {
+  content: counter(goal);
+  position:absolute; left:0; top:.05rem;
+  width:2rem; height:2rem; border-radius:50%;
+  background:var(--accent); color:var(--bg);
+  font-weight:800; font-size:.9rem;
+  display:flex; align-items:center; justify-content:center;
+}
+html[dir="rtl"] .goals li::before { left:auto; right:0; }
+.goals strong { display:block; color:var(--accent); margin-bottom:.15rem; }
+.vision-box { margin-top:2rem; padding:1.25rem 1.5rem; border:2px solid var(--accent); border-radius:16px; }
+.vision-box h3 { margin:0 0 .5rem; font-size:1rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+.vision-box p { margin:0 0 1rem; }
+.vision-box p:last-child { margin-bottom:0; }
+/* Departments section styles */
+.dept-grid { display:grid; gap:1.25rem; margin-top:1.5rem; }
+@media (min-width:700px) { .dept-grid { grid-template-columns:1fr 1fr; } }
+.dept { padding:1.5rem; border:2px solid var(--line); border-radius:16px; background:rgba(255,255,255,.25); }
+:root[data-theme="dark"] .dept { background:rgba(255,255,255,.05); }
+.dept h3 { margin:0 0 .6rem; font-size:1.05rem; font-weight:800; color:var(--accent); line-height:1.3; }
+.dept p { margin:0; font-size:.95rem; }
+.dept .tag { display:inline-block; margin-top:.8rem; padding:.2rem .65rem; border-radius:99px; font-size:.75rem; font-weight:600; background:var(--accent); color:var(--bg); }
+.dept-note { margin-top:1.5rem; text-align:center; font-weight:600; color:var(--accent); }
 </style>
 </head>
 <body>
@@ -88,7 +116,44 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
 <main>
   <section id="about">
     <h2 data-i18n="about">About us</h2>
-    <div class="empty"><!-- Write about the club here --></div>
+
+    <p data-i18n="aboutP1">LUMEXUS is a university scientific club dedicated to promoting innovation, creativity, technology, and collaborative learning by creating an inspiring environment that allows students to explore their interests, develop their skills, exchange knowledge and ideas, and transform their creativity into tangible projects.</p>
+    <p data-i18n="aboutP2">We strive to make the club a space that brings together learning, hands-on experience, entertainment, and teamwork, where every student has the opportunity to discover their abilities, develop their talents, and contribute their ideas to building an active and creative student community.</p>
+
+    <h3 class="subhead" data-i18n="goalsTitle">Our Goals &amp; Activities</h3>
+    <ol class="goals">
+      <li>
+        <strong data-i18n="g1t">Learning &amp; Technological Development</strong>
+        <span data-i18n="g1d">Organizing educational workshops and training courses in modern technology fields, particularly programming, Artificial Intelligence (AI), and Robotics, to help students acquire practical skills and keep up with scientific and technological advancements.</span>
+      </li>
+      <li>
+        <strong data-i18n="g2t">Innovation &amp; Turning Ideas into Projects</strong>
+        <span data-i18n="g2d">Providing students with opportunities to share their ideas, develop them, and bring them to life through practical projects, teamwork, and scientific and technological challenges and competitions.</span>
+      </li>
+      <li>
+        <strong data-i18n="g3t">Cultural &amp; Recreational Activities</strong>
+        <span data-i18n="g3d">Organizing interactive and cultural activities that allow students to take a break from their academic routines while exploring and developing their intellectual and creative interests.</span>
+      </li>
+      <li>
+        <strong data-i18n="g4t">Community Initiatives &amp; Volunteering</strong>
+        <span data-i18n="g4d">Taking part in national, humanitarian, and charitable initiatives, such as tree-planting campaigns, awareness and educational campaigns, and volunteer activities that promote responsibility, active citizenship, and solidarity.</span>
+      </li>
+      <li>
+        <strong data-i18n="g5t">Networking &amp; Knowledge Exchange</strong>
+        <span data-i18n="g5d">Creating opportunities for students with shared interests and ambitions to connect, build relationships, exchange experiences and knowledge, and collaborate in teams that bring together diverse talents and academic backgrounds.</span>
+      </li>
+      <li>
+        <strong data-i18n="g6t">Personal &amp; Leadership Skills Development</strong>
+        <span data-i18n="g6d">Helping students strengthen their communication, teamwork, critical thinking, problem-solving, and project management skills, while fostering self-confidence and a spirit of initiative.</span>
+      </li>
+    </ol>
+
+    <div class="vision-box">
+      <h3 data-i18n="visionTitle">Our Vision</h3>
+      <p data-i18n="vision">To build a creative and innovative student community that brings together knowledge, technology, culture, and community engagement, preparing students to face the challenges of the future and create meaningful change.</p>
+      <h3 data-i18n="missionTitle">Our Mission</h3>
+      <p data-i18n="mission">To empower students through knowledge, technology, and collaboration, while providing opportunities and resources that help them discover their potential, develop their ideas, and turn their ambitions into achievements.</p>
+    </div>
   </section>
 
   <section id="members">
@@ -129,6 +194,40 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
       <p class="bio" data-i18n="bio4c">With a combination of creativity, initiative, and a collaborative mindset, she values teamwork, continuous learning, and using her skills to contribute to meaningful projects.</p>
       <p class="bio quote" data-i18n="bio4q">“Creativity in ideas, dedication in action, and purpose in every project.”</p>
     </article>
+  </section>
+
+  <section id="departments">
+    <h2 data-i18n="deptsTitle">Our Departments</h2>
+
+    <div class="dept-grid">
+      <div class="dept">
+        <h3>👑 <span data-i18n="d1t">Leadership Department</span></h3>
+        <p data-i18n="d1d">The team behind the vision! Guiding the club, coordinating departments, making key decisions, and keeping us moving toward our goals.</p>
+        <span class="tag" data-i18n="d1tag">Not open for joining yet</span>
+      </div>
+
+      <div class="dept">
+        <h3>🎨 <span data-i18n="d2t">Media &amp; Communications</span></h3>
+        <p data-i18n="d2d">The creative minds behind our identity, visuals, content, and everything that makes LUMEXUS seen and heard!</p>
+      </div>
+
+      <div class="dept">
+        <h3>🎪 <span data-i18n="d3t">Events &amp; Logistics</span></h3>
+        <p data-i18n="d3d">The planners and organizers who turn ideas into real experiences, making every event happen smoothly!</p>
+      </div>
+
+      <div class="dept">
+        <h3>💻 <span data-i18n="d4t">IT &amp; Technology</span></h3>
+        <p data-i18n="d4d">Where technology meets creativity! From coding and technical projects to digital solutions and innovation.</p>
+      </div>
+
+      <div class="dept">
+        <h3>🤝 <span data-i18n="d5t">Human Resources (HR)</span></h3>
+        <p data-i18n="d5d">The people-focused team that keeps members connected, supports teamwork, and helps everyone find their place and grow.</p>
+      </div>
+    </div>
+
+    <p class="dept-note" data-i18n="deptsNote">Different departments, different talents, one vision.<br>Think Beyond Limits. 💡</p>
   </section>
 
   <section id="workshops">
@@ -180,7 +279,39 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
       tagline: "Where minds connect and knowledge shines",
       scroll: "Scroll down",
       about: "About us",
+      aboutP1: "LUMEXUS is a university scientific club dedicated to promoting innovation, creativity, technology, and collaborative learning by creating an inspiring environment that allows students to explore their interests, develop their skills, exchange knowledge and ideas, and transform their creativity into tangible projects.",
+      aboutP2: "We strive to make the club a space that brings together learning, hands-on experience, entertainment, and teamwork, where every student has the opportunity to discover their abilities, develop their talents, and contribute their ideas to building an active and creative student community.",
+      goalsTitle: "Our Goals & Activities",
+      g1t: "Learning & Technological Development",
+      g1d: "Organizing educational workshops and training courses in modern technology fields, particularly programming, Artificial Intelligence (AI), and Robotics, to help students acquire practical skills and keep up with scientific and technological advancements.",
+      g2t: "Innovation & Turning Ideas into Projects",
+      g2d: "Providing students with opportunities to share their ideas, develop them, and bring them to life through practical projects, teamwork, and scientific and technological challenges and competitions.",
+      g3t: "Cultural & Recreational Activities",
+      g3d: "Organizing interactive and cultural activities that allow students to take a break from their academic routines while exploring and developing their intellectual and creative interests.",
+      g4t: "Community Initiatives & Volunteering",
+      g4d: "Taking part in national, humanitarian, and charitable initiatives, such as tree-planting campaigns, awareness and educational campaigns, and volunteer activities that promote responsibility, active citizenship, and solidarity.",
+      g5t: "Networking & Knowledge Exchange",
+      g5d: "Creating opportunities for students with shared interests and ambitions to connect, build relationships, exchange experiences and knowledge, and collaborate in teams that bring together diverse talents and academic backgrounds.",
+      g6t: "Personal & Leadership Skills Development",
+      g6d: "Helping students strengthen their communication, teamwork, critical thinking, problem-solving, and project management skills, while fostering self-confidence and a spirit of initiative.",
+      visionTitle: "Our Vision",
+      vision: "To build a creative and innovative student community that brings together knowledge, technology, culture, and community engagement, preparing students to face the challenges of the future and create meaningful change.",
+      missionTitle: "Our Mission",
+      mission: "To empower students through knowledge, technology, and collaboration, while providing opportunities and resources that help them discover their potential, develop their ideas, and turn their ambitions into achievements.",
       members: "Our members",
+      deptsTitle: "Our Departments",
+      d1t: "Leadership Department",
+      d1d: "The team behind the vision! Guiding the club, coordinating departments, making key decisions, and keeping us moving toward our goals.",
+      d1tag: "Not open for joining yet",
+      d2t: "Media & Communications",
+      d2d: "The creative minds behind our identity, visuals, content, and everything that makes LUMEXUS seen and heard!",
+      d3t: "Events & Logistics",
+      d3d: "The planners and organizers who turn ideas into real experiences, making every event happen smoothly!",
+      d4t: "IT & Technology",
+      d4d: "Where technology meets creativity! From coding and technical projects to digital solutions and innovation.",
+      d5t: "Human Resources (HR)",
+      d5d: "The people-focused team that keeps members connected, supports teamwork, and helps everyone find their place and grow.",
+      deptsNote: "Different departments, different talents, one vision.<br>Think Beyond Limits. 💡",
       workshops: "Our workshops",
       questions: "Common questions",
       contact: "Join and contact us",
@@ -212,12 +343,44 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
       tagline: "حيث تتواصل العقول ويشرق المعرفة",
       scroll: "مرر للأسفل",
       about: "من نحن",
+      aboutP1: "LUMEXUS هو نادٍ علمي جامعي يهدف إلى تعزيز الابتكار والإبداع والتكنولوجيا والتعلم التعاوني، من خلال خلق بيئة ملهمة تتيح للطلاب استكشاف اهتماماتهم، وتطوير مهاراتهم، وتبادل معارفهم وأفكارهم، وتحويل إبداعاتهم إلى مشاريع ملموسة.",
+      aboutP2: "نسعى إلى جعل النادي فضاءً يجمع بين التعلم والتجربة والترفيه والعمل الجماعي، حيث يجد كل طالب فرصة لاكتشاف قدراته، وتطوير مواهبه، والمساهمة بأفكاره في بناء مجتمع طلابي نشط ومبدع.",
+      goalsTitle: "أهدافنا وأنشطتنا",
+      g1t: "التعلم والتطوير التقني",
+      g1d: "تنظيم ورشات تعليمية ودورات تدريبية في مجالات التكنولوجيا الحديثة، خاصة البرمجة، والذكاء الاصطناعي (AI)، والروبوتيكس (Robotics)، بهدف اكتساب مهارات عملية ومواكبة التطورات العلمية والتكنولوجية.",
+      g2t: "الابتكار وتحويل الأفكار إلى مشاريع",
+      g2d: "فتح المجال أمام الطلاب لطرح أفكارهم، وتطويرها، وتجسيدها على أرض الواقع من خلال المشاريع التطبيقية، والعمل الجماعي، والتحديات والمسابقات العلمية والتكنولوجية.",
+      g3t: "الأنشطة الثقافية والترفيهية",
+      g3d: "تنظيم أنشطة تفاعلية وثقافية تساعد الطلاب على الخروج من روتين الدراسة، وتنمية اهتماماتهم الفكرية والإبداعية.",
+      g4t: "المبادرات المجتمعية والعمل التطوعي",
+      g4d: "المشاركة في المبادرات الوطنية والإنسانية والخيرية، مثل حملات التشجير، والحملات التحسيسية والتوعوية، والأنشطة التطوعية التي تعزز روح المسؤولية والمواطنة والتضامن.",
+      g5t: "بناء شبكة من العلاقات وتبادل الخبرات",
+      g5d: "خلق فضاء للتواصل والتعارف بين الطلاب الذين يتشاركون الاهتمامات والطموحات نفسها، وتبادل الخبرات والمعارف، والعمل ضمن فرق تجمع بين مختلف المواهب والتخصصات.",
+      g6t: "تنمية المهارات الشخصية والقيادية",
+      g6d: "مساعدة الطلاب على تطوير مهارات التواصل، والعمل الجماعي، والتفكير النقدي، وحل المشكلات، وإدارة المشاريع، وتعزيز الثقة بالنفس وروح المبادرة.",
+      visionTitle: "رؤيتنا",
+      vision: "بناء مجتمع طلابي مبدع ومبتكر، يجمع بين المعرفة والتكنولوجيا والثقافة والعمل المجتمعي، ويكون مستعدًا لمواجهة تحديات المستقبل وصناعة التغيير.",
+      missionTitle: "مهمتنا",
+      mission: "تمكين الطلاب من خلال المعرفة والتكنولوجيا والتعاون، وتوفير الفرص والإمكانات التي تساعدهم على اكتشاف قدراتهم، وتطوير أفكارهم، وتحويل طموحاتهم إلى إنجازات.",
       members: "أعضاؤنا",
+      deptsTitle: "أقسامنا",
+      d1t: "قسم القيادة (Leadership Department)",
+      d1d: "الفريق الذي يقف وراء الرؤية! يتولى توجيه النادي، التنسيق بين الأقسام، اتخاذ القرارات الأساسية وضمان سير الجميع نحو تحقيق أهدافنا.",
+      d1tag: "غير متاح للانضمام حاليًا",
+      d2t: "قسم الإعلام والتواصل (Media & Communications)",
+      d2d: "العقول الإبداعية وراء هويتنا، تصاميمنا، محتوى النادي وكل ما يجعل LUMEXUS حاضرًا ومسموعًا!",
+      d3t: "قسم الفعاليات والتنظيم (Events & Logistics)",
+      d3d: "المخططون والمنظمون الذين يحوّلون الأفكار إلى تجارب واقعية، ويحرصون على أن تسير فعالياتنا بسلاسة!",
+      d4t: "قسم الإعلام الآلي والتكنولوجيا (IT & Technology)",
+      d4d: "حيث تلتقي التكنولوجيا بالإبداع! من البرمجة والمشاريع التقنية إلى الحلول الرقمية والابتكار.",
+      d5t: "قسم الموارد البشرية (Human Resources — HR)",
+      d5d: "الفريق الذي يهتم بالأعضاء، يعزز التواصل والعمل الجماعي، ويساعد الجميع على إيجاد مكانهم وتطوير قدراتهم داخل النادي.",
+      deptsNote: "أقسام مختلفة، مواهب مختلفة، لكن رؤية واحدة.<br>Think Beyond Limits. 💡",
       workshops: "ورشاتنا",
       questions: "الأسئلة الشائعة",
       contact: "انضم وتواصل معنا",
       role4: "مديرة قسم الإعلام الآلي وعضو مكتب مساعد",
-      name4: "بلحاج طيب رقية",
+      name4: "بلحاج الطيب رقية",
       bio4a: "رقية شخصية مبدعة، خدومة، ومبادرة، تهتم بالتكنولوجيا والتطوير الرقمي والتنظيم الإداري.",
       bio4b: "بصفتها مديرة قسم الإعلام الآلي وعضو مكتب مساعد في النادي العلمي LUMEXUS، تساهم في الحضور الرقمي للنادي والتنسيق الإداري والأنشطة التنظيمية. تستمتع باستكشاف الأفكار المبتكرة وتطوير الحلول الإبداعية وتحويل المفاهيم إلى مشاريع عملية.",
       bio4c: "بما تتمتع به من إبداع ومبادرة وروح تعاونية، تؤمن بأهمية العمل الجماعي والتعلم المستمر وتوظيف مهاراتها في مشاريع ذات معنى.",
@@ -255,7 +418,7 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
     var dict = translations[lang];
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
+      if (dict[key]) el.innerHTML = dict[key];
     });
     langBtn.textContent = dict.langLabel;
     updateThemeLabel();
