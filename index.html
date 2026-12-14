@@ -28,11 +28,19 @@ h1, h2 { font-family:Michroma, Montserrat, sans-serif; font-weight:400; line-hei
 html[dir="rtl"] h1, html[dir="rtl"] h2 { font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; }
 h2 { font-size:clamp(1.3rem,5vw,1.9rem); margin:0 0 2rem; color:var(--accent); }
 section { max-width:760px; margin:0 auto; padding:5rem 1.25rem; border-top:1px solid var(--line); }
-#theme, #lang { position:fixed; top:1rem; z-index:2; padding:.55rem 1rem; border:2px solid var(--text); border-radius:99px; background:var(--bg); color:var(--text); font:600 .9rem Montserrat,sans-serif; cursor:pointer; }
-#theme { right:1rem; }
-#lang { right:9.5rem; }
-html[dir="rtl"] #theme { right:auto; left:1rem; }
-html[dir="rtl"] #lang { right:auto; left:9.5rem; }
+
+/* Unified top controls container */
+.top-controls {
+  position:fixed; top:1rem; right:1rem; z-index:2;
+  display:flex; gap:.5rem; align-items:center; flex-wrap:nowrap;
+}
+html[dir="rtl"] .top-controls { right:auto; left:1rem; }
+.top-controls button {
+  padding:.55rem 1rem; border:2px solid var(--text); border-radius:99px;
+  background:var(--bg); color:var(--text); font:600 .9rem Montserrat,sans-serif;
+  cursor:pointer; white-space:nowrap;
+}
+
 .hero { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; padding:4.5rem 1.25rem 2rem; text-align:center; }
 .hero img { width:min(420px,85vw); height:auto; background:#fff; border-radius:32px; }
 .hero h1 { margin:0; font-size:1.1rem; }
@@ -62,11 +70,9 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
   section { padding:3.5rem 1.1rem; }
   .photo { width:96px; height:96px; }
   .who { gap:1rem; }
-  #theme, #lang { padding:.4rem .75rem; font-size:.8rem; }
-  #theme { right:.6rem; }
-  #lang { right:8.2rem; }
-  html[dir="rtl"] #theme { right:auto; left:.6rem; }
-  html[dir="rtl"] #lang { right:auto; left:8.2rem; }
+  .top-controls { top:.75rem; right:.75rem; gap:.4rem; }
+  html[dir="rtl"] .top-controls { right:auto; left:.75rem; }
+  .top-controls button { padding:.4rem .7rem; font-size:.78rem; }
 }
 @media (min-width:900px) {
   section { max-width:900px; }
@@ -104,8 +110,10 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
 </style>
 </head>
 <body>
-<button id="theme" type="button"></button>
-<button id="lang" type="button">العربية</button>
+<div class="top-controls">
+  <button id="theme" type="button"></button>
+  <button id="lang" type="button">العربية</button>
+</div>
 
 <header class="hero">
   <img src="logo.jpg" alt="LUMEXUS SC logo" width="1440" height="1440">
@@ -159,29 +167,27 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
   <section id="members">
     <h2 data-i18n="members">Our members</h2>
 
-    <!-- To add a member, copy one whole <article> block -->
-    <article class="member">
-      <div class="who">
-        <div class="photo"><img src="member1.jpg" alt="Member photo" onerror="this.hidden=true"></div>
-        <div><h3 class="role">Role</h3><p class="name">Name</p></div>
-      </div>
-      <p class="bio"><!-- A little about this person --></p>
-    </article>
+    <!--
+      To add another member, copy this template and give each text element a unique data-i18n key:
+
+      <article class="member">
+        <div class="who">
+          <div class="photo"><img src="memberX.jpg" alt="Photo of Name" onerror="this.hidden=true"></div>
+          <div><h3 class="role" data-i18n="roleX">Role</h3><p class="name" data-i18n="nameX">Name</p></div>
+        </div>
+        <p class="bio" data-i18n="bioXa">...</p>
+      </article>
+    -->
 
     <article class="member">
       <div class="who">
-        <div class="photo"><img src="member2.jpg" alt="Member photo" onerror="this.hidden=true"></div>
-        <div><h3 class="role">Role</h3><p class="name">Name</p></div>
+        <div class="photo"><img src="member1.jpg" alt="Photo of Nourhane Ramdane" onerror="this.hidden=true"></div>
+        <div><h3 class="role" data-i18n="role1">President</h3><p class="name" data-i18n="name1">Nourhane Ramdane</p></div>
       </div>
-      <p class="bio"></p>
-    </article>
-
-    <article class="member">
-      <div class="who">
-        <div class="photo"><img src="member3.jpg" alt="Member photo" onerror="this.hidden=true"></div>
-        <div><h3 class="role">Role</h3><p class="name">Name</p></div>
-      </div>
-      <p class="bio"></p>
+      <p class="bio" data-i18n="bio1a">Nourhane is an ambitious and creative individual passionate about technology, computer science, artificial intelligence, and innovation. She enjoys learning, exploring new ideas, and challenging herself.</p>
+      <p class="bio" data-i18n="bio1b">As the President of SC LUMEXUS, she leads the club’s vision, coordinates activities, and works to create an environment where students can learn, collaborate, and turn ideas into real projects.</p>
+      <p class="bio" data-i18n="bio1c">With a passion for leadership, problem-solving, chess, and continuous self-development, she believes in the power of teamwork, creativity, and initiative.</p>
+      <p class="bio quote" data-i18n="bio1q">“Think beyond limits, lead with purpose, and turn ideas into reality.”</p>
     </article>
 
     <article class="member">
@@ -239,7 +245,7 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
     <h2 data-i18n="questions">Common questions</h2>
     <details>
       <summary data-i18n="q1">Why is LUMEXUS named as such?</summary>
-      <p data-i18n="a1">The name joins “lume” (light) and “nexus” (a point of connection): a place where minds connect and knowledge shines.</p>
+      <p data-i18n="a1">The name joins “Lumen” (light) and “Nexus” (a point of connection): a place where minds connect and knowledge shines.</p>
     </details>
     <details>
       <summary data-i18n="q2">Are inscriptions still open?</summary>
@@ -315,6 +321,12 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
       workshops: "Our workshops",
       questions: "Common questions",
       contact: "Join and contact us",
+      role1: "President",
+      name1: "Nourhane Ramdane",
+      bio1a: "Nourhane is an ambitious and creative individual passionate about technology, computer science, artificial intelligence, and innovation. She enjoys learning, exploring new ideas, and challenging herself.",
+      bio1b: "As the President of SC LUMEXUS, she leads the club’s vision, coordinates activities, and works to create an environment where students can learn, collaborate, and turn ideas into real projects.",
+      bio1c: "With a passion for leadership, problem-solving, chess, and continuous self-development, she believes in the power of teamwork, creativity, and initiative.",
+      bio1q: "“Think beyond limits, lead with purpose, and turn ideas into reality.”",
       role4: "IT Department Manager & Office Assistant",
       name4: "BELHADJ TAYEB Rokaya",
       bio4a: "Rokaya is a creative, service-oriented, and proactive individual with an interest in technology, digital development, and organizational management.",
@@ -322,7 +334,7 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
       bio4c: "With a combination of creativity, initiative, and a collaborative mindset, she values teamwork, continuous learning, and using her skills to contribute to meaningful projects.",
       bio4q: "“Creativity in ideas, dedication in action, and purpose in every project.”",
       q1: "Why is LUMEXUS named as such?",
-      a1: "The name joins “lume” (light) and “nexus” (a point of connection): a place where minds connect and knowledge shines.",
+      a1: "The name joins “Lumen” (light) and “Nexus” (a point of connection): a place where minds connect and knowledge shines.",
       q2: "Are inscriptions still open?",
       a2: "Yes! Inscriptions remain open until just after our AIpreneur event. Be sure to fill out the joining form before then, and we'll be happy to welcome you aboard.",
       q3: "Can I participate in workshops even if I’m not a member?",
@@ -340,7 +352,7 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
       langLabel: "العربية"
     },
     ar: {
-      tagline: "حيث تتواصل العقول ويشرق المعرفة",
+      tagline: "حيث تتواصل العقول وتشرق المعرفة",
       scroll: "مرر للأسفل",
       about: "من نحن",
       aboutP1: "LUMEXUS هو نادٍ علمي جامعي يهدف إلى تعزيز الابتكار والإبداع والتكنولوجيا والتعلم التعاوني، من خلال خلق بيئة ملهمة تتيح للطلاب استكشاف اهتماماتهم، وتطوير مهاراتهم، وتبادل معارفهم وأفكارهم، وتحويل إبداعاتهم إلى مشاريع ملموسة.",
@@ -379,6 +391,12 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
       workshops: "ورشاتنا",
       questions: "الأسئلة الشائعة",
       contact: "انضم وتواصل معنا",
+      role1: "الرئيسة",
+      name1: "نورهان رمضان",
+      bio1a: "نورهان شخصية طموحة ومبدعة، شغوفة بالتكنولوجيا وعلوم الإعلام الآلي والذكاء الاصطناعي والابتكار. تستمتع بالتعلم واستكشاف الأفكار الجديدة وتحدي نفسها.",
+      bio1b: "بصفتها رئيسة النادي العلمي LUMEXUS، تقود رؤية النادي وتنسّق أنشطته وتعمل على خلق بيئة يستطيع فيها الطلاب التعلم والتعاون وتحويل الأفكار إلى مشاريع حقيقية.",
+      bio1c: "بشغفها بالقيادة وحل المشكلات والشطرنج والتطوير الذاتي المستمر، تؤمن بقوة العمل الجماعي والإبداع وروح المبادرة.",
+      bio1q: "«فكّر بلا حدود، وقُد بهدف، وحوّل الأفكار إلى واقع.»",
       role4: "مديرة قسم الإعلام الآلي وعضو مكتب مساعد",
       name4: "بلحاج الطيب رقية",
       bio4a: "رقية شخصية مبدعة، خدومة، ومبادرة، تهتم بالتكنولوجيا والتطوير الرقمي والتنظيم الإداري.",
@@ -386,7 +404,7 @@ html[dir="rtl"] .goals li::before { left:auto; right:0; }
       bio4c: "بما تتمتع به من إبداع ومبادرة وروح تعاونية، تؤمن بأهمية العمل الجماعي والتعلم المستمر وتوظيف مهاراتها في مشاريع ذات معنى.",
       bio4q: "«الإبداع في الأفكار، والإخلاص في العمل، والهدف في كل مشروع.»",
       q1: "لماذا سُمّي النادي بهذا الاسم؟",
-      a1: "يجمع الاسم بين «lume» (النور) و«nexus» (نقطة الاتصال): مكان تتواصل فيه العقول ويشرق فيه المعرفة.",
+      a1: "يجمع الاسم بين “Lumen” (النور) و“Nexus” (نقطة الاتصال): مكان تتواصل فيه العقول وتشرق فيه المعرفة.",
       q2: "هل التسجيلات ما زالت مفتوحة؟",
       a2: "نعم! تبقى التسجيلات مفتوحة إلى غاية ما بعد فعالية AIpreneur. يُرجى ملء استمارة الانضمام قبل ذلك، وسيسعدنا الترحيب بكم معنا.",
       q3: "هل يمكنني المشاركة في الورشات حتى لو لم أكن عضوًا؟",
