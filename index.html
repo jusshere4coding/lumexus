@@ -46,6 +46,18 @@ summary { font-weight:600; cursor:pointer; }
 footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--line); font-size:.85rem; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+.who > div:last-child { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:600px) {
+  section { padding:3.5rem 1.1rem; }
+  .photo { width:96px; height:96px; }
+  .who { gap:1rem; }
+  #theme { padding:.4rem .75rem; font-size:.8rem; }
+}
+@media (min-width:900px) {
+  section { max-width:900px; }
+  .links { grid-template-columns:1fr 1fr; max-width:640px; }
+  .links p { grid-column:1 / -1; }
+}
 </style>
 </head>
 <body>
