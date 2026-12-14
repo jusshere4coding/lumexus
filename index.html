@@ -10,9 +10,12 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;800&display=swap">
 <script>
-  // Set the theme before the page draws, to avoid a flash
-  var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+  // Set theme and language before the page draws, to avoid a flash
+  var t, l;
+  try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
   document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.lang = l || 'en';
+  if (l === 'ar') document.documentElement.dir = 'rtl';
 </script>
 <style>
 :root { --bg:#FAFAD2; --text:#191970; --accent:#5b12a8; --line:rgba(25,25,112,.25); color-scheme:light; }
@@ -20,10 +23,16 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--bg); color:var(--text); font:400 1rem/1.7 Montserrat, sans-serif; }
+html[dir="rtl"] body { font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", Montserrat, sans-serif; }
 h1, h2 { font-family:Michroma, Montserrat, sans-serif; font-weight:400; line-height:1.4; }
+html[dir="rtl"] h1, html[dir="rtl"] h2 { font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; }
 h2 { font-size:clamp(1.3rem,5vw,1.9rem); margin:0 0 2rem; color:var(--accent); }
 section { max-width:760px; margin:0 auto; padding:5rem 1.25rem; border-top:1px solid var(--line); }
-#theme { position:fixed; top:1rem; right:1rem; z-index:2; padding:.55rem 1rem; border:2px solid var(--text); border-radius:99px; background:var(--bg); color:var(--text); font:600 .9rem Montserrat,sans-serif; cursor:pointer; }
+#theme, #lang { position:fixed; top:1rem; z-index:2; padding:.55rem 1rem; border:2px solid var(--text); border-radius:99px; background:var(--bg); color:var(--text); font:600 .9rem Montserrat,sans-serif; cursor:pointer; }
+#theme { right:1rem; }
+#lang { right:9.5rem; }
+html[dir="rtl"] #theme { right:auto; left:1rem; }
+html[dir="rtl"] #lang { right:auto; left:9.5rem; }
 .hero { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; padding:4.5rem 1.25rem 2rem; text-align:center; }
 .hero img { width:min(420px,85vw); height:auto; background:#fff; border-radius:32px; }
 .hero h1 { margin:0; font-size:1.1rem; }
@@ -36,7 +45,9 @@ section { max-width:760px; margin:0 auto; padding:5rem 1.25rem; border-top:1px s
 .photo img { width:100%; height:100%; object-fit:cover; display:block; }
 .role { margin:0; font-size:clamp(1.4rem,5vw,2rem); font-weight:800; line-height:1.2; }
 .name { margin:.4rem 0 0; }
-.bio { min-height:3rem; margin:1rem 0 0; }
+.bio { min-height:0; margin:.8rem 0 0; }
+.bio:first-of-type { min-height:3rem; margin-top:1rem; }
+.quote { font-style:italic; color:var(--accent); font-weight:600; }
 details { border-bottom:1px solid var(--line); padding:1rem 0; }
 summary { font-weight:600; cursor:pointer; }
 .links { display:grid; gap:1rem; max-width:420px; margin:0 auto; }
@@ -51,7 +62,11 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
   section { padding:3.5rem 1.1rem; }
   .photo { width:96px; height:96px; }
   .who { gap:1rem; }
-  #theme { padding:.4rem .75rem; font-size:.8rem; }
+  #theme, #lang { padding:.4rem .75rem; font-size:.8rem; }
+  #theme { right:.6rem; }
+  #lang { right:8.2rem; }
+  html[dir="rtl"] #theme { right:auto; left:.6rem; }
+  html[dir="rtl"] #lang { right:auto; left:8.2rem; }
 }
 @media (min-width:900px) {
   section { max-width:900px; }
@@ -62,21 +77,22 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
 </head>
 <body>
 <button id="theme" type="button"></button>
+<button id="lang" type="button">العربية</button>
 
 <header class="hero">
   <img src="logo.jpg" alt="LUMEXUS SC logo" width="1440" height="1440">
-  <h1>Where minds connect and knowledge shines</h1>
-  <a class="down" href="#about">Scroll down<span aria-hidden="true">↓</span></a>
+  <h1 data-i18n="tagline">Where minds connect and knowledge shines</h1>
+  <a class="down" href="#about"><span data-i18n="scroll">Scroll down</span><span aria-hidden="true">↓</span></a>
 </header>
 
 <main>
   <section id="about">
-    <h2>About us</h2>
+    <h2 data-i18n="about">About us</h2>
     <div class="empty"><!-- Write about the club here --></div>
   </section>
 
   <section id="members">
-    <h2>Our members</h2>
+    <h2 data-i18n="members">Our members</h2>
 
     <!-- To add a member, copy one whole <article> block -->
     <article class="member">
@@ -106,51 +122,156 @@ footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--lin
     <article class="member">
       <div class="who">
         <div class="photo"><img src="member4.jpg" alt="Photo of BELHADJ TAYEB Rokaya" onerror="this.hidden=true"></div>
-        <div><h3 class="role">IT Dep Manager &amp; Office Assistant</h3><p class="name">BELHADJ TAYEB Rokaya</p></div>
+        <div><h3 class="role" data-i18n="role4">IT Department Manager &amp; Office Assistant</h3><p class="name">BELHADJ TAYEB Rokaya</p></div>
       </div>
-      <p class="bio"></p>
+      <p class="bio" data-i18n="bio4a">Rokaya is a creative, service-oriented, and proactive individual with an interest in technology, digital development, and organizational management.</p>
+      <p class="bio" data-i18n="bio4b">As the IT Department Manager and Office Assistant at SC LUMEXUS, she contributes to the club's digital presence, administrative coordination, and organizational activities. She enjoys exploring innovative ideas, developing creative solutions, and turning concepts into practical projects.</p>
+      <p class="bio" data-i18n="bio4c">With a combination of creativity, initiative, and a collaborative mindset, she values teamwork, continuous learning, and using her skills to contribute to meaningful projects.</p>
+      <p class="bio quote" data-i18n="bio4q">“Creativity in ideas, dedication in action, and purpose in every project.”</p>
     </article>
   </section>
 
   <section id="workshops">
-    <h2>Our workshops</h2>
+    <h2 data-i18n="workshops">Our workshops</h2>
     <div class="empty"><!-- Add workshops here --></div>
   </section>
 
   <section id="questions">
-    <h2>Common questions</h2>
+    <h2 data-i18n="questions">Common questions</h2>
     <details>
-      <summary>Why is LUMEXUS named as such?</summary>
-      <p>The name joins “lume” (light) and “nexus” (a point of connection): a place where minds connect and knowledge shines.</p>
+      <summary data-i18n="q1">Why is LUMEXUS named as such?</summary>
+      <p data-i18n="a1">The name joins “lume” (light) and “nexus” (a point of connection): a place where minds connect and knowledge shines.</p>
     </details>
-    <details><summary>Are inscriptions still open?</summary><p></p></details>
-    <details><summary>Can I participate in workshops even if I’m not a member?</summary><p></p></details>
-    <details><summary>Must we master some skills before joining, or can we be total newbies?</summary><p></p></details>
+    <details>
+      <summary data-i18n="q2">Are inscriptions still open?</summary>
+      <p data-i18n="a2">Yes! Inscriptions remain open until just after our AIpreneur event. Be sure to fill out the joining form before then, and we'll be happy to welcome you aboard.</p>
+    </details>
+    <details>
+      <summary data-i18n="q3">Can I participate in workshops even if I’m not a member?</summary>
+      <p data-i18n="a3">We kindly ask that you become a member first to participate in our workshops. Once you join us, you're warmly welcome to take part in all our sessions.</p>
+    </details>
+    <details>
+      <summary data-i18n="q4">Must we master some skills before joining, or can we be total newbies?</summary>
+      <p data-i18n="a4">Not at all — whether you already have some skills or are starting completely from scratch, you are most welcome. We value curiosity and a willingness to learn above all else.</p>
+    </details>
   </section>
 
   <section id="contact">
-    <h2>Join and contact us</h2>
+    <h2 data-i18n="contact">Join and contact us</h2>
     <div class="links">
-      <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSf31A6IF6McMzx1hMq5G7f4wIFF718DRIvzp7GTdGc528AZXw/viewform?usp=header" target="_blank" rel="noopener">Fill out the joining form</a>
-      <a href="https://www.instagram.com/lumexus_sc/" target="_blank" rel="noopener">Follow us on Instagram</a>
-      <a href="https://www.facebook.com/profile.php?id=61595859516333" target="_blank" rel="noopener">Join us on Facebook</a>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lumexusscuc2@gmail.com" target="_blank" rel="noopener">Email us</a>
-      <p style="margin:0;text-align:center;user-select:all">lumexusscuc2@gmail.com</p>
+      <a class="join" data-i18n="link1" href="https://docs.google.com/forms/d/e/1FAIpQLSf31A6IF6McMzx1hMq5G7f4wIFF718DRIvzp7GTdGc528AZXw/viewform?usp=header" target="_blank" rel="noopener">Fill out the joining form</a>
+      <a data-i18n="link2" href="https://www.instagram.com/lumexus_sc/" target="_blank" rel="noopener">Follow us on Instagram</a>
+      <a data-i18n="link3" href="https://www.facebook.com/profile.php?id=61595859516333" target="_blank" rel="noopener">Join us on Facebook</a>
+      <a data-i18n="link4" href="https://mail.google.com/mail/?view=cm&fs=1&to=lumexusscuc2@gmail.com" target="_blank" rel="noopener">Email us</a>
+      <p style="margin:0;text-align:center;user-select:all" dir="ltr">lumexusscuc2@gmail.com</p>
     </div>
   </section>
 </main>
 
-<footer>Open books. Open minds. Open source.<br>© 2026 LUMEXUS Scientific Club</footer>
+<footer><span data-i18n="footer">Open books. Open minds. Open source.</span><br><span data-i18n="copyright">© 2026 LUMEXUS Scientific Club</span></footer>
 
 <script>
-  var root = document.documentElement, btn = document.getElementById('theme');
-  function label() { btn.textContent = root.dataset.theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'; }
-  btn.onclick = function () {
+  var root = document.documentElement,
+      themeBtn = document.getElementById('theme'),
+      langBtn = document.getElementById('lang');
+
+  var translations = {
+    en: {
+      tagline: "Where minds connect and knowledge shines",
+      scroll: "Scroll down",
+      about: "About us",
+      members: "Our members",
+      workshops: "Our workshops",
+      questions: "Common questions",
+      contact: "Join and contact us",
+      role4: "IT Department Manager & Office Assistant",
+      bio4a: "Rokaya is a creative, service-oriented, and proactive individual with an interest in technology, digital development, and organizational management.",
+      bio4b: "As the IT Department Manager and Office Assistant at SC LUMEXUS, she contributes to the club's digital presence, administrative coordination, and organizational activities. She enjoys exploring innovative ideas, developing creative solutions, and turning concepts into practical projects.",
+      bio4c: "With a combination of creativity, initiative, and a collaborative mindset, she values teamwork, continuous learning, and using her skills to contribute to meaningful projects.",
+      bio4q: "“Creativity in ideas, dedication in action, and purpose in every project.”",
+      q1: "Why is LUMEXUS named as such?",
+      a1: "The name joins “lume” (light) and “nexus” (a point of connection): a place where minds connect and knowledge shines.",
+      q2: "Are inscriptions still open?",
+      a2: "Yes! Inscriptions remain open until just after our AIpreneur event. Be sure to fill out the joining form before then, and we'll be happy to welcome you aboard.",
+      q3: "Can I participate in workshops even if I’m not a member?",
+      a3: "We kindly ask that you become a member first to participate in our workshops. Once you join us, you're warmly welcome to take part in all our sessions.",
+      q4: "Must we master some skills before joining, or can we be total newbies?",
+      a4: "Not at all — whether you already have some skills or are starting completely from scratch, you are most welcome. We value curiosity and a willingness to learn above all else.",
+      link1: "Fill out the joining form",
+      link2: "Follow us on Instagram",
+      link3: "Join us on Facebook",
+      link4: "Email us",
+      footer: "Open books. Open minds. Open source.",
+      copyright: "© 2026 LUMEXUS Scientific Club",
+      themeLight: "☀️ Light mode",
+      themeDark: "🌙 Dark mode",
+      langLabel: "العربية"
+    },
+    ar: {
+      tagline: "حيث تتواصل العقول ويشرق المعرفة",
+      scroll: "مرر للأسفل",
+      about: "من نحن",
+      members: "أعضاؤنا",
+      workshops: "ورشاتنا",
+      questions: "الأسئلة الشائعة",
+      contact: "انضم وتواصل معنا",
+      role4: "مديرة قسم الإعلام الآلي وعضو مكتب مساعد",
+      bio4a: "روكاية شخصية مبدعة، خدومة، ومبادرة، تهتم بالتكنولوجيا والتطوير الرقمي والتنظيم الإداري.",
+      bio4b: "بصفتها مديرة قسم الإعلام الآلي وعضو مكتب مساعد في النادي العلمي LUMEXUS، تساهم في الحضور الرقمي للنادي والتنسيق الإداري والأنشطة التنظيمية. تستمتع باستكشاف الأفكار المبتكرة وتطوير الحلول الإبداعية وتحويل المفاهيم إلى مشاريع عملية.",
+      bio4c: "بما تتمتع به من إبداع ومبادرة وروح تعاونية، تؤمن بأهمية العمل الجماعي والتعلم المستمر وتوظيف مهاراتها في مشاريع ذات معنى.",
+      bio4q: "«الإبداع في الأفكار، والإخلاص في العمل، والهدف في كل مشروع.»",
+      q1: "لماذا سُمّي النادي بهذا الاسم؟",
+      a1: "يجمع الاسم بين «lume» (النور) و«nexus» (نقطة الاتصال): مكان تتواصل فيه العقول ويشرق فيه المعرفة.",
+      q2: "هل التسجيلات ما زالت مفتوحة؟",
+      a2: "نعم! تبقى التسجيلات مفتوحة إلى غاية ما بعد فعالية AIpreneur. يُرجى ملء استمارة الانضمام قبل ذلك، وسيسعدنا الترحيب بكم معنا.",
+      q3: "هل يمكنني المشاركة في الورشات حتى لو لم أكن عضوًا؟",
+      a3: "نرجو منكم الانضمام إلى النادي أولًا للمشاركة في ورشاتنا. وبمجرد انضمامكم، يسعدنا ويشرفنا حضوركم جميع الجلسات.",
+      q4: "هل يجب أن نتقن بعض المهارات قبل الانضمام، أم يمكننا أن نكون مبتدئين تمامًا؟",
+      a4: "إطلاقًا — سواء كانت لديكم بعض المهارات أو كنتم تبدأون من الصفر تمامًا، فأنتم مرحب بكم. نحن نقدّر الفضول والرغبة في التعلم قبل كل شيء.",
+      link1: "املأ استمارة الانضمام",
+      link2: "تابعنا على إنستغرام",
+      link3: "انضم إلينا على فيسبوك",
+      link4: "راسلنا عبر البريد",
+      footer: "كتب مفتوحة. عقول منفتحة. مصدر مفتوح.",
+      copyright: "© 2026 النادي العلمي LUMEXUS",
+      themeLight: "☀️ الوضع النهاري",
+      themeDark: "🌙 الوضع الليلي",
+      langLabel: "English"
+    }
+  };
+
+  function currentLang() { return root.lang === 'ar' ? 'ar' : 'en'; }
+
+  function updateThemeLabel() {
+    var key = root.dataset.theme === 'dark' ? 'themeLight' : 'themeDark';
+    themeBtn.textContent = translations[currentLang()][key];
+  }
+
+  function applyLang(lang) {
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    var dict = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    langBtn.textContent = dict.langLabel;
+    updateThemeLabel();
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  themeBtn.onclick = function () {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-    label();
+    updateThemeLabel();
   };
-  label();
+
+  langBtn.onclick = function () {
+    applyLang(currentLang() === 'ar' ? 'en' : 'ar');
+  };
+
+  // Apply saved language on load (defaults to English)
+  applyLang(currentLang());
 </script>
 </body>
 </html>
